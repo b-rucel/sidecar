@@ -65,13 +65,14 @@ export const register: Register = on => {
     const g = await read($, git)
     await read($, tick)
     const u = await $.session.usage()
+    const sid = await $.session.id()
     const room = Math.max(2, (e.viewport?.rows ?? 24) - 20)
     const running = list.filter(c => !c.isDone).length
     const pct = u.context.percent ?? 0
     const level = (n: number) => (n >= 85 ? '#f87171' : n >= 60 ? '#fbbf24' : '#34d399')
 
     const Panel = (props: { title: string; children?: RenderChildren }) => (
-      <Box flexDirection="column" borderStyle="round" borderColor="#7c6fb0" paddingX={1}>
+      <Box flexDirection="column" borderStyle="single" borderColor="#7c6fb0" paddingX={1}>
         <Text bold color="#c4b5fd">✦ {props.title}</Text>
         {props.children}
       </Box>
@@ -100,6 +101,7 @@ export const register: Register = on => {
             left={<Text color={running > 0 ? '#fbbf24' : '#34d399'}>● {running > 0 ? 'Working' : 'Ready'}</Text>}
             right={<Text dimColor>{running > 0 ? `${running} running` : 'idle'}</Text>}
           />
+          <Row left={<Text dimColor>Session</Text>} right={<Text dimColor>{sid.slice(0, 8)}</Text>} />
         </Panel>
         <Panel title="CONTEXT">
           <Row
