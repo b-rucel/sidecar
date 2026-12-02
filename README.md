@@ -30,8 +30,26 @@ A Claude Code build that exposes the `claude-code` module hooks API: `atom`,
 git clone https://github.com/b-rucel/sidecar.git ~/.claude/mods/sidecar
 ```
 
-Restart Claude Code. The mod is picked up from `~/.claude/mods/` by its
-`.claude-plugin/plugin.json`.
+Claude Code does not scan `~/.claude/mods/` on its own. Name the folder in
+`CLAUDE_CODE_PLUGIN_DIRS`, in your shell profile:
+
+```sh
+export CLAUDE_CODE_PLUGIN_DIRS="$HOME/.claude/mods/sidecar"
+```
+
+or in the `env` block of `~/.claude/settings.json`, which also covers sessions
+the desktop app starts:
+
+```json
+{ "env": { "CLAUDE_CODE_PLUGIN_DIRS": "~/.claude/mods/sidecar" } }
+```
+
+Separate several folders with `:`. Then start a new Claude Code session. To try
+it for one session only:
+
+```sh
+claude --plugin-dir ~/.claude/mods/sidecar
+```
 
 ## Structure
 
