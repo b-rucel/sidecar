@@ -3,7 +3,7 @@ export type Git = { branch: string; changed: number; untracked: number }
 
 declare module 'claude-code' {
   interface PluginState {
-    'claude-sidebar': {
+    'sidecar': {
       calls: Shaped<Call[]>
       git: Shaped<Git | null>
       tick: Shaped<number>

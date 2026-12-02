@@ -1,4 +1,4 @@
-# claude-sidebar
+# sidecar
 
 A live sidebar pane for Claude Code: one narrow column that keeps agent state,
 context usage, tool activity and git status in view while you work.
@@ -27,7 +27,7 @@ A Claude Code build that exposes the `claude-code` module hooks API: `atom`,
 ## Install
 
 ```sh
-git clone https://github.com/b-rucel/claude-sidebar.git ~/.claude/mods/claude-sidebar
+git clone https://github.com/b-rucel/sidecar.git ~/.claude/mods/sidecar
 ```
 
 Restart Claude Code. The mod is picked up from `~/.claude/mods/` by its

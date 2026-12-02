@@ -4,9 +4,9 @@ import type { EngineInterface, Register, RenderChildren } from 'claude-code'
 import type { Call, Git } from '../types'
 
 const PANE = 'sidebar'
-const calls = atom({ plugin: 'claude-sidebar', key: 'calls' } as const, [], { shape: 'calls-1' })
-const git = atom({ plugin: 'claude-sidebar', key: 'git' } as const, null, { shape: 'git-1' })
-const tick = atom({ plugin: 'claude-sidebar', key: 'tick' } as const, 0, { shape: 'tick-1' })
+const calls = atom({ plugin: 'sidecar', key: 'calls' } as const, [], { shape: 'calls-1' })
+const git = atom({ plugin: 'sidecar', key: 'git' } as const, null, { shape: 'git-1' })
+const tick = atom({ plugin: 'sidecar', key: 'tick' } as const, 0, { shape: 'tick-1' })
 
 const bar = (pct: number, width = 12) => {
   const fill = Math.round((Math.min(100, Math.max(0, pct)) / 100) * width)
