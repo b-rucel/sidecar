@@ -34,13 +34,17 @@ async function refreshGit($: EngineInterface) {
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
-    await $.command.register({ name: 'sidebar', description: 'Open the status sidebar pane' })
+    await $.command.register({ name: 'sidecar', description: 'Toggle the status sidebar pane' })
     void $.ui.open({ id: PANE, title: 'Sidebar', backgroundColor: 'transparent', rows: 24, columns: 30 })
     void refreshGit($)
     return next(e)
   })
 
-  on('command.run', { command: 'sidebar' }, async $ => {
+  on('command.run', { command: 'sidecar' }, async $ => {
+    if ((await $.ui.panes()).some(p => p.id === PANE)) {
+      await $.ui.close({ id: PANE })
+      return { text: 'Sidebar pane closed.' }
+    }
     await $.ui.open({ id: PANE, title: 'Sidebar', backgroundColor: 'transparent', rows: 24, columns: 30 })
     return { text: 'Sidebar pane opened.' }
   })

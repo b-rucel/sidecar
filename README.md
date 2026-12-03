@@ -3,7 +3,7 @@
 A live sidebar pane for Claude Code: one narrow column that keeps agent state,
 context usage, tool activity and git status in view while you work.
 
-The pane opens at session start and can be reopened at any time with `/sidebar`.
+The pane opens at session start and can be toggled open or closed at any time with `/sidecar`.
 
 ## Panels
 
